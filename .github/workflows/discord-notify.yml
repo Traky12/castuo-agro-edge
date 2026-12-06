@@ -1,0 +1,55 @@
+name: Discord notify
+
+# Avisos de GitHub a un canal de Discord (p. ej. #anuncios).
+# Requiere el secret DISCORD_WEBHOOK_URL (Ajustes del canal > Integraciones > Webhooks).
+# Sin el secret, el job se salta sin fallar.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    # No notificar PR en borrador ni ejecuciones de CI que no han fallado
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.draft == false) &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure')
+    steps:
+      - name: Send message
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          # Los textos libres van por variables de entorno, nunca interpolados en el script
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          PR_ACTION: ${{ github.event.action }}
+          REL_NAME: ${{ github.event.release.name || github.event.release.tag_name }}
+          REL_URL: ${{ github.event.release.html_url }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          [ -z "$WEBHOOK" ] && { echo "Sin DISCORD_WEBHOOK_URL; se omite."; exit 0; }
+          case "$EVENT" in
+            pull_request)
+              if [ "$PR_ACTION" = "closed" ]; then
+                [ "$PR_MERGED" = "true" ] && S="fusionado" || S="cerrado sin fusionar"
+              else S="$PR_ACTION"; fi
+              MSG="PR $S en $REPO: $PR_TITLE"; URL="$PR_URL" ;;
+            release)
+              MSG="Nueva release en $REPO: $REL_NAME"; URL="$REL_URL" ;;
+            workflow_run)
+              MSG="CI fallido en $REPO: $RUN_NAME"; URL="$RUN_URL" ;;
+          esac
+          jq -n --arg c "$MSG"$'\n'"$URL" '{content:$c, allowed_mentions:{parse:[]}}' \
+            | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK"
