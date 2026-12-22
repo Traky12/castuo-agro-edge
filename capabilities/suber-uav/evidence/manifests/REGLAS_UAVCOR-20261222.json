@@ -1,0 +1,22 @@
+{
+  "schema": "castuo.sha256-manifest.v1",
+  "scope": "CHANGE_ONLY_NOT_FULL_REPOSITORY",
+  "repository": "Traky12/castuo-agro-edge",
+  "base_sha": "bab390b6b04e4f1fc0a69f74cb24794bce941bba",
+  "date": "2026-12-22",
+  "file_count": 1,
+  "total_utf8_bytes": 18583,
+  "files": [
+    {
+      "path": "capabilities/suber-uav/REGLAS_UAVCOR.md",
+      "sha256": "ba9a7783be44c6affdc93cddc5666e8d9198fbd976f6c24f1a4375256f6e966d",
+      "utf8_bytes": 18583
+    }
+  ],
+  "aggregate_algorithm": "SHA256(UTF8(path + TAB + file_sha256 + LF))",
+  "aggregate_sha256": "6fb93866c820d0de54452b90e1390690fea0121f2bd3be466cdc896a19eb06b2",
+  "manifest_self_hashed": false,
+  "status": "PROPOSED_RULES_NOT_PROJECT_STATE",
+  "g1": "UNCHANGED",
+  "g2": "UNCHANGED"
+}
