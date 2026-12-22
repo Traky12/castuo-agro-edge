@@ -18,18 +18,20 @@ class DetectionRepository:
     def __init__(self, conn):
         self.conn = conn
 
-    def add(self, result: dict, *, evidence_id: str, asset_id: uuid.UUID | None = None) -> Detection:
+    def add(self, result: dict, *, evidence_id: str, asset_id: uuid.UUID | None = None,
+            observation_id: uuid.UUID | None = None) -> Detection:
+        """`observation_id` enlaza con la observación del vuelo; nulo si no salió de una."""
         detection_id = uuid.uuid4()
         row = self.conn.execute(
             """INSERT INTO detection (detection_id, asset_id, evidence_id, model_id,
                     model_version, label, confidence, geometry, params, input_hash,
-                    result_hash, schema_version, origen)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s)
+                    result_hash, schema_version, origen, observation_id)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s,%s)
                RETURNING detected_at""",
             (detection_id, asset_id, evidence_id, result["model_id"], result["model_version"],
              result["label"], result["confidence"], result["geometry"],
              json.dumps(result["params"], sort_keys=True), result["input_hash"],
-             result["result_hash"], SCHEMA_VERSION, result["origen"].value),
+             result["result_hash"], SCHEMA_VERSION, result["origen"].value, observation_id),
         ).fetchone()
         return Detection(
             detection_id, asset_id, evidence_id, result["model_id"], result["model_version"],
