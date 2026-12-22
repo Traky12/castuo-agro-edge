@@ -1,0 +1,112 @@
+{
+ "asset": {
+  "asset_id": "40731f9c-7dc1-43bb-a213-c54c4d180522",
+  "asset_type": "parcela",
+  "captured_at": "2026-12-22T13:09:30.747789Z",
+  "geometry": "POINT(0 0)",
+  "initial_status": "detectado",
+  "origen": "simulado",
+  "owner_ref": null,
+  "schema_version": 1,
+  "source_event_id": "int08-parcela",
+  "status": "validado"
+ },
+ "asset_proposals": [
+  {
+   "asset_id": "40731f9c-7dc1-43bb-a213-c54c4d180522",
+   "detection_id": "fa707441-ff16-4235-bb2b-776209d45f6a",
+   "origen": "simulado"
+  }
+ ],
+ "asset_status_history": [
+  {
+   "actor": "1eeb9f1a-6ec9-4d6a-825e-8b47928bfc92",
+   "from_status": "detectado",
+   "origen": "simulado",
+   "reason": "ensayo de integración",
+   "to_status": "validado"
+  }
+ ],
+ "canon_version": 1,
+ "detection": {
+  "confidence": "0.7098",
+  "evidence_id": "int08-ev",
+  "geometry": "POINT(1 1)",
+  "input_hash": "0bb57c699cf5ff1b8d6533710797c463952f1341a16987e328569160e3a2a267",
+  "label": "prioridad_alta",
+  "model_id": "ranking-sintetico",
+  "model_version": "0.1.0",
+  "origen": "simulado",
+  "params": {},
+  "result_hash": "83af308706de1c0eaab213f4ffe8e5be242c3b30b7b56350cb7835de5d268ca6",
+  "schema_version": 1
+ },
+ "detection_id": "fa707441-ff16-4235-bb2b-776209d45f6a",
+ "generated_at": "2026-12-22T13:09:30.772051+00:00",
+ "package_hash": "1b3b641be064efce1bbd849bf6b9a58bd66a9a7b5212fba160853b403b47577d",
+ "package_version": 2,
+ "reviews": [
+  {
+   "actor": "1eeb9f1a-6ec9-4d6a-825e-8b47928bfc92",
+   "origen": "simulado",
+   "review_id": "f31042b1-1b45-417e-99c7-6a0bc33fd2fe",
+   "review_type": "expert",
+   "seal_id": "bc82bb78-c39d-4c38-be20-bc71760d043d",
+   "verdict": "accepted_by_expert"
+  }
+ ],
+ "seal": {
+  "canonical_hash": "0cd1b0c9c9faaf7b074fbcd31f4a8e5c9c8b821158bd18929541d53fc9bfc2c0",
+  "origen": "simulado",
+  "schema_version": 1,
+  "seal_id": "bc82bb78-c39d-4c38-be20-bc71760d043d",
+  "seal_kind": "local",
+  "subject_id": "fa707441-ff16-4235-bb2b-776209d45f6a",
+  "subject_type": "detection"
+ },
+ "seal_anchors": [],
+ "trace": [
+  {
+   "actor": "f34e9e7c-d631-42f1-8072-324ed3f39e3b",
+   "device_id": "078eda71-edb8-4767-8c40-6e1cfd85e1ac",
+   "entity_id": "40731f9c-7dc1-43bb-a213-c54c4d180522",
+   "entity_type": "asset",
+   "event_hash": "7719dc708f4d5d0780ba17aaa660d4ed1aa480875e0835abeffcdbcdb2e8f0a9",
+   "event_type": "asset.ingested",
+   "occurred_at": "2026-12-22T13:09:30.749145Z",
+   "origen": "simulado",
+   "payload_hash": "806c2542f7aec6c69c0ff2339129d445e54e4f590b1f901cfcf524f25369c36d",
+   "previous_trace_hash": null,
+   "schema_version": 1,
+   "sequence_no": 1
+  },
+  {
+   "actor": "f34e9e7c-d631-42f1-8072-324ed3f39e3b",
+   "device_id": "078eda71-edb8-4767-8c40-6e1cfd85e1ac",
+   "entity_id": "fa707441-ff16-4235-bb2b-776209d45f6a",
+   "entity_type": "detection",
+   "event_hash": "ddc9c0892b48c0a2eadbfb7329227425663ed7fbedb00a2f757f339a040231ab",
+   "event_type": "detection.created",
+   "occurred_at": "2026-12-22T13:09:30.761354Z",
+   "origen": "simulado",
+   "payload_hash": "5d539cad77e37a2d8bcfc9a572400cb91eab72ecce08c02170e345d03e3c23a1",
+   "previous_trace_hash": "7719dc708f4d5d0780ba17aaa660d4ed1aa480875e0835abeffcdbcdb2e8f0a9",
+   "schema_version": 1,
+   "sequence_no": 2
+  },
+  {
+   "actor": "1eeb9f1a-6ec9-4d6a-825e-8b47928bfc92",
+   "device_id": "078eda71-edb8-4767-8c40-6e1cfd85e1ac",
+   "entity_id": "f31042b1-1b45-417e-99c7-6a0bc33fd2fe",
+   "entity_type": "review",
+   "event_hash": "98d50f2393c9ce9267f7923673107703081d7f491a8d27f3cc29294578e840f0",
+   "event_type": "review.recorded",
+   "occurred_at": "2026-12-22T13:09:30.768470Z",
+   "origen": "simulado",
+   "payload_hash": "7973ec91b07a3424ab11025f6c2f8c2540b6294bf30c42126ab220c9d447efe0",
+   "previous_trace_hash": "ddc9c0892b48c0a2eadbfb7329227425663ed7fbedb00a2f757f339a040231ab",
+   "schema_version": 1,
+   "sequence_no": 3
+  }
+ ]
+}

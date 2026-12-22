@@ -17,6 +17,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 markers = ["integration: requiere PostgreSQL real"]
 addopts = "-q --strict-markers"
