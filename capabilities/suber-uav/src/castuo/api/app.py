@@ -11,6 +11,7 @@ administración, integración productiva del dron.
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Any
 
@@ -20,6 +21,7 @@ from pydantic import BaseModel, Field
 from castuo.api.auth import CABECERA, Dispositivo, autenticar
 from castuo.common.origen import Origen
 from castuo.detection import service as deteccion_service
+from castuo.detection.captura import HoraDeCapturaInvalida, registrar_captura
 from castuo.detection.repository import DetectionRepository
 from castuo.export.package import build_package
 from castuo.export.seal import SealRepository
@@ -79,6 +81,7 @@ class DeteccionIn(BaseModel):
     evidence: dict[str, Any]
     params: dict[str, Any] = Field(default_factory=dict)
     origen: str = "simulado"
+    captured_at: datetime | None = None
 
 
 class ProtocoloIn(BaseModel):
@@ -131,16 +134,29 @@ def ingerir_evidencia(cuerpo: EvidenciaIn, conn=Depends(conexion),
 @app.post("/v1/detections", status_code=201)
 def crear_deteccion(cuerpo: DeteccionIn, conn=Depends(conexion),
                     d: Dispositivo = Depends(dispositivo)) -> dict:
+    """Con `captured_at`, reenviar la misma captura devuelve la detección que ya existía.
+
+    Sin ella no hay forma de distinguir un reintento de una inferencia nueva, así que cada
+    petición crea una fila, como antes.
+    """
     resultado = deteccion_service.infer(
         cuerpo.evidence, params=cuerpo.params, origen=Origen(cuerpo.origen))
-    deteccion = DetectionRepository(conn).add(resultado, evidence_id=cuerpo.evidence_id)
+    creada = True
+    if cuerpo.captured_at is not None:
+        try:
+            deteccion, creada = registrar_captura(
+                conn, resultado, evidence_id=cuerpo.evidence_id,
+                captured_at=cuerpo.captured_at, device_id=d.device_id, actor=d.device_id)
+        except HoraDeCapturaInvalida as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
+    else:
+        deteccion = DetectionRepository(conn).add(resultado, evidence_id=cuerpo.evidence_id)
+        TraceRepository(conn).append(
+            device_id=d.device_id, entity_type="detection",
+            entity_id=deteccion.detection_id, event_type=ev.DETECTION_CREATED,
+            actor=d.device_id, payload={"result_hash": deteccion.result_hash.hex()})
 
-    TraceRepository(conn).append(
-        device_id=d.device_id, entity_type="detection", entity_id=deteccion.detection_id,
-        event_type=ev.DETECTION_CREATED, actor=d.device_id,
-        payload={"result_hash": deteccion.result_hash.hex()})
-
-    return {"detection_id": str(deteccion.detection_id), "label": deteccion.label,
+    return {"detection_id": str(deteccion.detection_id), "creado": creada, "label": deteccion.label,
             "confidence": str(deteccion.confidence),
             "model_version": deteccion.model_version,
             "result_hash": deteccion.result_hash.hex(), "origen": deteccion.origen.value}

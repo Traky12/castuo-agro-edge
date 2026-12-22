@@ -15,7 +15,8 @@ Comprueba:
   5. continuidad de la cadena por device_id
   6. sello local presente y bien formado
   7. anclaje RFC 3161, si existe
-  8. origen de los datos
+  8. enlace entre detección, observación y misión, si salió de un vuelo
+  9. origen de los datos
 
 Uso:  python3 scripts/verify_package.py paquete.json [--json]
 Sale con 0 si el paquete es íntegro, 1 si no. Un paquete íntegro pero simulado se avisa:
@@ -163,11 +164,25 @@ def verify(package: dict) -> tuple[list[str], list[str]]:
             avisos.append(f"el anclaje de {anclaje.get('authority')} es simulado: "
                           "no procede de una autoridad de sellado real")
 
-    # 8. origen
+    # 8. vuelo del que salió la detección (paquetes de la versión 3)
+    enlace = package.get("detection_observation_id")
+    observacion, mision = package.get("observation"), package.get("mission")
+    if enlace is not None or observacion or mision:
+        if not observacion:
+            errores.append("falta la observación de la que salió la detección")
+        elif observacion.get("observation_id") != enlace:
+            errores.append("la detección apunta a otra observación")
+        if not mision:
+            errores.append("falta la misión de la que salió la detección")
+        elif observacion and observacion.get("mission_id") != mision.get("mission_id"):
+            errores.append("la observación pertenece a otra misión")
+
+    # 9. origen
     origenes = {detection.get("origen")}
     if package.get("asset"):
         origenes.add(package["asset"].get("origen"))
     origenes |= {e.get("origen") for e in package.get("trace", [])}
+    origenes |= {x.get("origen") for x in (observacion, mision) if x}
     origenes.discard(None)
     if "simulado" in origenes:
         avisos.append("el paquete contiene datos SIMULADOS: es íntegro criptográficamente, "

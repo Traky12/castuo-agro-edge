@@ -25,3 +25,4 @@ class Detection:
     detected_at: datetime
     schema_version: int
     origen: Origen
+    observation_id: uuid.UUID | None = None   # nulo si no salió de un vuelo

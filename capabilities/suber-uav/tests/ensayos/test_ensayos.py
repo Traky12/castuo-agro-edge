@@ -84,7 +84,7 @@ def test_los_ensayos_son_reproducibles():
 DECISIONES = {
     "INT-UAV-01": "BLOCKED", "INT-UAV-02": "BLOCKED", "INT-UAV-03": "BLOCKED",
     "INT-UAV-04": "BLOCKED", "INT-UAV-05": "BLOCKED", "INT-UAV-06": "BLOCKED",
-    "INT-UAV-07": "FAIL", "INT-UAV-08": "FAIL", "INT-UAV-09": "FAIL",
+    "INT-UAV-07": "PASS", "INT-UAV-08": "FAIL", "INT-UAV-09": "FAIL",
     "INT-UAV-10": "BLOCKED",
 }
 
@@ -102,7 +102,7 @@ def test_el_recorrido_de_integracion_da_las_decisiones_declaradas(app_conn):
 def test_lo_que_si_aguanta_una_jornada_sin_red(app_conn):
     informe, _ = integracion.ejecutar(app_conn, abrir=connect_app)
     p07 = next(p for p in informe["pruebas"] if p["id"] == "INT-UAV-07")
-    assert [c["cumple"] for c in p07["comprobaciones"]] == [True] * 4 + [False] * 3
+    assert [c["cumple"] for c in p07["comprobaciones"]] == [True] * 7
 
 
 def test_el_reinicio_se_niega_fuera_de_una_base_de_pruebas():

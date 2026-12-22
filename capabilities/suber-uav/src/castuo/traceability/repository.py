@@ -21,7 +21,12 @@ class TraceRepository:
 
     def append(self, *, device_id: uuid.UUID, entity_type: str, entity_id: uuid.UUID,
                event_type: str, actor: uuid.UUID, payload: dict,
-               origen: Origen = Origen.SIMULADO) -> TraceEvent:
+               origen: Origen = Origen.SIMULADO,
+               occurred_at: datetime | None = None) -> TraceEvent:
+        """`occurred_at` es la hora del hecho. Sin ella se usa la de escritura, que solo es
+        correcta cuando las dos coinciden. Debe llevar zona horaria."""
+        if occurred_at is not None and occurred_at.utcoffset() is None:
+            raise ValueError("occurred_at necesita zona horaria")
         payload_hash = hash_payload(payload)
         with device_chain_lock(self.conn, device_id):
             last = self.conn.execute(
@@ -35,7 +40,7 @@ class TraceRepository:
             # La hora forma parte del contenido hasheado, así que se fija aquí y se
             # inserta explícitamente: dejar que la calcule el DEFAULT daría un event_hash
             # que no corresponde a la fila guardada.
-            occurred_at = datetime.now(timezone.utc)
+            occurred_at = occurred_at or datetime.now(timezone.utc)
             event_hash = trace_event_hash(
                 device_id=device_id, sequence_no=sequence_no, entity_type=entity_type,
                 entity_id=entity_id, event_type=event_type, actor=actor,

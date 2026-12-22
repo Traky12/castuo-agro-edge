@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from datetime import datetime, timezone
 from decimal import Decimal
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
@@ -36,13 +37,15 @@ import psycopg  # noqa: E402
 
 from castuo.common.origen import Origen  # noqa: E402
 from castuo.detection import service as deteccion  # noqa: E402
+from castuo.detection.captura import registrar_captura  # noqa: E402
 from castuo.detection.repository import DetectionRepository  # noqa: E402
 from castuo.export.package import build_package  # noqa: E402
 from castuo.export.seal import SealRepository  # noqa: E402
 from castuo.inventory.repository import InventoryRepository  # noqa: E402
 from castuo.inventory.status import AssetStatusRepository  # noqa: E402
 from castuo.ranking.repository import ContrastRepository  # noqa: E402
-from castuo.review.models import ACCEPTED_BY_EXPERT, ReviewRepository  # noqa: E402
+from castuo.review.models import (  # noqa: E402
+    ACCEPTED_BY_EXPERT, Autoaprobacion, ReviewRepository)
 from castuo.storage.connection import connect_app, connect_owner  # noqa: E402
 from castuo.traceability import events as ev  # noqa: E402
 from castuo.traceability.chain import verify_chain  # noqa: E402
@@ -152,20 +155,16 @@ def int_07(conn, abrir) -> dict:
     # Lo mismo para la detección y la traza: se pierde la respuesta y el cliente reenvía.
     evidencia = {"evidence_id": "int07-ev", "geometry": "POINT(0 0)"}
     aparato, actor = uuid.uuid4(), uuid.uuid4()
+    captura = datetime(2026, 12, 1, 9, 30, tzinfo=timezone.utc)      # horas antes de llegar
     for _ in range(2):
-        d = DetectionRepository(conn).add(deteccion.infer(evidencia), evidence_id="int07-ev")
-        TraceRepository(conn).append(
-            device_id=aparato, entity_type="detection", entity_id=d.detection_id,
-            event_type=ev.DETECTION_CREATED, actor=actor,
-            payload={"result_hash": d.result_hash.hex()})
+        registrar_captura(conn, deteccion.infer(evidencia), evidence_id="int07-ev",
+                          captured_at=captura, device_id=aparato, actor=actor)
     conn.commit()
     n_det = conn.execute("SELECT count(*) FROM detection WHERE evidence_id='int07-ev'"
                          ).fetchone()[0]
     cadena = TraceRepository(conn).for_device(aparato)
     verify_chain(cadena)
 
-    import inspect
-    admite_hora = "occurred_at" in inspect.signature(TraceRepository.append).parameters
     return _prueba(
         "INT-UAV-07", "Trabajo sin conexión",
         "Sin pérdida, duplicados ni alteración de secuencia",
@@ -176,7 +175,8 @@ def int_07(conn, abrir) -> dict:
          ("la cadena del dispositivo sigue siendo verificable", True),
          ("reenviar una detección no la duplica", n_det == 1),
          ("reenviar una detección no añade otro evento de traza", len(cadena) == 1),
-         ("la traza conserva la hora de captura, no la de recepción", admite_hora)])
+         ("la traza conserva la hora de captura, no la de recepción",
+          all(e.occurred_at == captura for e in cadena))])
 
 
 def int_08(conn) -> tuple[dict, dict]:
@@ -219,7 +219,8 @@ def int_08(conn) -> tuple[dict, dict]:
                   event_type=ev.DETECTION_CREATED, actor=actor,
                   payload={"result_hash": det.result_hash.hex()})
     pasos.append(("7. detección candidata producida", True))
-    detecciones.propose_asset(det.detection_id, activo.asset_id)
+    detecciones.propose_asset(det.detection_id, activo.asset_id, proposed_by=actor,
+                              device_id=aparato)
     pasos.append(("8. detección asociada a la parcela", True))
     enlace = conn.execute("SELECT observation_id FROM detection WHERE detection_id=%s",
                           (det.detection_id,)).fetchone()[0]
@@ -242,7 +243,8 @@ def int_08(conn) -> tuple[dict, dict]:
         proposals=[(det.detection_id, a, "simulado")
                    for a in detecciones.assets_for(det.detection_id)],
         reviews=revisiones.for_detection(det.detection_id), seal=sellos.get(sello),
-        anchors=sellos.anchors_for(sello), trace_events=trazas.for_device(aparato))
+        anchors=sellos.anchors_for(sello), trace_events=trazas.for_device(aparato),
+        mission=MissionRepository(conn).by_id(mision), observation=obs)
     texto = json.dumps(paquete, ensure_ascii=False)
     pasos.append(("10. paquete generado y marcado como simulado",
                   paquete["detection"]["origen"] == "simulado"))
@@ -278,10 +280,9 @@ def int_09(conn) -> dict:
         source_event_id="int09", asset_type="arbol", geometry="POINT(0 0)")
     d = DetectionRepository(conn).add(
         deteccion.infer({"evidence_id": "int09"}), evidence_id="int09")
-    DetectionRepository(conn).propose_asset(d.detection_id, activo.asset_id)
-    TraceRepository(conn).append(
-        device_id=uuid.uuid4(), entity_type="asset", entity_id=activo.asset_id,
-        event_type=ev.ASSET_PROPOSED, actor=una, payload={"d": str(d.detection_id)})
+    propuesta, _ = DetectionRepository(conn).propose_asset(
+        d.detection_id, activo.asset_id, proposed_by=una, device_id=uuid.uuid4())
+    autores = [e.actor for e in TraceRepository(conn).for_entity("asset_proposal", propuesta)]
     sello = SealRepository(conn).seal_detection(d)
     try:
         with conn.transaction():
@@ -289,13 +290,25 @@ def int_09(conn) -> dict:
                 detection_id=d.detection_id, verdict=ACCEPTED_BY_EXPERT,
                 review_type="expert", actor=una, seal_id=sello)
         rechazada = False
-    except psycopg.Error:
+    except Autoaprobacion:
         rechazada = True
+    # Lo mismo, escrito en la base sin pasar por el código.
+    try:
+        with conn.transaction(force_rollback=True):
+            conn.execute(
+                """INSERT INTO review (review_id, detection_id, verdict, review_type, actor,
+                                       seal_id, schema_version, origen)
+                   VALUES (%s,%s,'accepted_by_expert','expert',%s,%s,1,'simulado')""",
+                (uuid.uuid4(), d.detection_id, una, sello))
+        en_el_motor = False
+    except psycopg.errors.RestrictViolation:
+        en_el_motor = True
     return _prueba(
         "INT-UAV-09", "Separación maker-checker", "Rechazo de autoaprobación",
         [("la propuesta registra quién la hace",
-          bool({"actor", "proposed_by"} & _columnas(conn, "asset_proposal"))),
-         ("aceptar la propia propuesta se rechaza", rechazada)])
+          autores == [una]),
+         ("aceptar la propia propuesta se rechaza", rechazada),
+         ("la base la rechaza también si se escribe sin pasar por el código", en_el_motor)])
 
 
 SIN_EJECUTAR = [
