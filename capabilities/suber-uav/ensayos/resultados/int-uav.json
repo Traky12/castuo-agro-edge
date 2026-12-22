@@ -1,12 +1,12 @@
 {
  "comprobaciones": {
-  "cumplen": 18,
-  "total": 31
+  "cumplen": 25,
+  "total": 32
  },
  "decisiones": {
   "BLOCKED": 7,
-  "FAIL": 3,
-  "PASS": 0
+  "FAIL": 2,
+  "PASS": 1
  },
  "ensayo": "INT-UAV",
  "migraciones": 9,
@@ -109,20 +109,20 @@
      "que": "la cadena del dispositivo sigue siendo verificable"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "reenviar una detección no la duplica"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "reenviar una detección no añade otro evento de traza"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "la traza conserva la hora de captura, no la de recepción"
     }
    ],
    "criterio": "Sin pérdida, duplicados ni alteración de secuencia",
-   "decision": "FAIL",
+   "decision": "PASS",
    "id": "INT-UAV-07",
    "prueba": "Trabajo sin conexión"
   },
@@ -179,11 +179,11 @@
      "que": "10. paquete generado y marcado como simulado"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "10. el paquete contiene la misión"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "10. el paquete contiene la observación"
     },
     {
@@ -209,12 +209,16 @@
    "clase_de_bloqueo": null,
    "comprobaciones": [
     {
-     "cumple": false,
+     "cumple": true,
      "que": "la propuesta registra quién la hace"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "que": "aceptar la propia propuesta se rechaza"
+    },
+    {
+     "cumple": false,
+     "que": "la base la rechaza también si se escribe sin pasar por el código"
     }
    ],
    "criterio": "Rechazo de autoaprobación",

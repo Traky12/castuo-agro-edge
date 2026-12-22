@@ -41,7 +41,7 @@ def _run_flow(conn, device_id, evidence):
     seals = SealRepository(conn)
     reviews = ReviewRepository(conn)
     trace = TraceRepository(conn)
-    actor = uuid.uuid4()
+    actor, revisor = uuid.uuid4(), uuid.uuid4()     # quien propone no acepta
 
     # 1. Ingesta idempotente de la evidencia: el mismo evento dos veces, un solo activo.
     asset, created_1 = inventory.ingest_asset(
@@ -62,12 +62,10 @@ def _run_flow(conn, device_id, evidence):
                  payload={"result_hash": detection.result_hash.hex()})
 
     # 3. La detección propone el activo, sin modificarse.
-    detections.propose_asset(detection.detection_id, asset.asset_id)
+    detections.propose_asset(detection.detection_id, asset.asset_id,
+                             proposed_by=actor, device_id=device_id)
     estados.transition(asset_id=asset.asset_id, to_status="validado", actor=actor,
                        reason="propuesto por la deteccion")
-    trace.append(device_id=device_id, entity_type="asset", entity_id=asset.asset_id,
-                 event_type=ev.ASSET_PROPOSED, actor=actor,
-                 payload={"detection_id": str(detection.detection_id)})
 
     # 4. Sello local. Solo después de esto puede entrar la aceptación experta.
     seal_id = seals.seal_detection(detection)
@@ -75,9 +73,9 @@ def _run_flow(conn, device_id, evidence):
                  event_type=ev.SEAL_CREATED, actor=actor, payload={"seal_id": str(seal_id)})
 
     review = reviews.add(detection_id=detection.detection_id, verdict=ACCEPTED_BY_EXPERT,
-                         review_type="expert", actor=actor, seal_id=seal_id)
+                         review_type="expert", actor=revisor, seal_id=seal_id)
     trace.append(device_id=device_id, entity_type="review", entity_id=review.review_id,
-                 event_type=ev.REVIEW_RECORDED, actor=actor, payload={"verdict": review.verdict})
+                 event_type=ev.REVIEW_RECORDED, actor=revisor, payload={"verdict": review.verdict})
 
     # 5. Paquete exportable.
     package = build_package(

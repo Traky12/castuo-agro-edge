@@ -1,0 +1,106 @@
+{
+  "schema": "castuo.sha256-manifest.v1",
+  "scope": "PULL_REQUEST_CHANGESET_NOT_FULL_REPOSITORY",
+  "repository": "Traky12/castuo-agro-edge",
+  "base_sha": "07ef93f9efd00707a7d5e3a976627f454c4324af",
+  "date": "2026-12-22",
+  "changeset_file_count": 18,
+  "file_count": 17,
+  "total_utf8_bytes": 116166,
+  "files": [
+    {
+      "path": "capabilities/suber-uav/ensayos/INFORME-INT-07-08-09-20261222.md",
+      "sha256": "9d03c91214bb9c8de4a9447e5e5a2a56b5fbc1273fe9398d7151c6879f846838",
+      "utf8_bytes": 2990
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/integracion.py",
+      "sha256": "43c745106817241b302055fba9c6baa8ecddb3af46cd5708a83ca31ece00a037",
+      "utf8_bytes": 19771
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/int-uav-08-paquete.json",
+      "sha256": "ddc628c4700146527ffbde71a3271fe7f00e28d53328af2169195df4b2e119bf",
+      "utf8_bytes": 5411
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/int-uav.json",
+      "sha256": "e972f5cb4cca386e80af660b3866cfd0ab67cd63d116680d557c1978d3ce6499",
+      "utf8_bytes": 6070
+    },
+    {
+      "path": "capabilities/suber-uav/propuestas/separacion_y_captura.sql",
+      "sha256": "4d832f3c4361bef29953c0970354e001d0dda3a947eb225262be38f5e3f1a88f",
+      "utf8_bytes": 1857
+    },
+    {
+      "path": "capabilities/suber-uav/scripts/verify_package.py",
+      "sha256": "ba1e9862e5f4a189f7bac899626de757ebe3a1e6a0412ad18c487e04b2685758",
+      "utf8_bytes": 9649
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/api/app.py",
+      "sha256": "080efaa4ee1e753b793aab93577b38fa3261ea8e07b0e50c0c3413f261164a18",
+      "utf8_bytes": 12522
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/detection/captura.py",
+      "sha256": "7b9b0c8a2bf148d78cd48175e28cdc4261d9d13235ef18598aab35fcd4ecbee3",
+      "utf8_bytes": 3338
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/detection/models.py",
+      "sha256": "3774ba36a0a101f41aab8a170af6cb23b8e46acc4e919cda35823918303ac0e0",
+      "utf8_bytes": 774
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/detection/repository.py",
+      "sha256": "49c26c445d229694f00145ec4c8039912037386f9b3dcde0707a5d13d4e45506",
+      "utf8_bytes": 5280
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/export/package.py",
+      "sha256": "e35f7858986c39d342f30b88baa83589e90fe58aafdfcb481e230136fa71a0d9",
+      "utf8_bytes": 5172
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/review/models.py",
+      "sha256": "425da39f4727f60160c99573c995f84cb1c70536bd1db376272cdb5e193ca407",
+      "utf8_bytes": 3287
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/traceability/repository.py",
+      "sha256": "ec87da03e7e7430e61031bbc36fb2601ff3ce0a36ce73df7d81f8c49913ba90f",
+      "utf8_bytes": 4757
+    },
+    {
+      "path": "capabilities/suber-uav/tests/ensayos/test_ensayos.py",
+      "sha256": "c5187f28af9d8cff168436f5a6212ce97749a882592948359b2d8fe698c06787",
+      "utf8_bytes": 4868
+    },
+    {
+      "path": "capabilities/suber-uav/tests/fixtures/paquete_v2.json",
+      "sha256": "8d496f6a20fe9ab3d87594f932473125f0d6ff8d4d27e3f45872db1bbc81def1",
+      "utf8_bytes": 3817
+    },
+    {
+      "path": "capabilities/suber-uav/tests/integration/test_full_synthetic_flow.py",
+      "sha256": "9b44f92b612ca1d115e0f7853e76c51c4c2a0e7fc114c1a106ee4b820411541c",
+      "utf8_bytes": 13456
+    },
+    {
+      "path": "capabilities/suber-uav/tests/integration/test_int_uav_07_08_09.py",
+      "sha256": "b994ee77da0ace8a13d882b2f59b781dba5861c2c3683d9826f7acc86ffe6503",
+      "utf8_bytes": 13147
+    }
+  ],
+  "aggregate_algorithm": "SHA256(UTF8(path + TAB + file_sha256 + LF))",
+  "aggregate_sha256": "e264a092cec449d3dd3943075a43d59a2f7e0f191c8b637b1cdf914f7ffa5843",
+  "manifest_self_hashed": false,
+  "status": "SOFTWARE_TESTED_LOCALLY_SYNTHETIC_DATA_ONLY",
+  "remote_ci": "NOT_RUN_ACCOUNT_BILLING_LOCK",
+  "independent_review": "PENDING",
+  "field_activity": "BLOCKED",
+  "g1": "UNCHANGED",
+  "g2": "UNCHANGED"
+}

@@ -4,6 +4,9 @@ Lleva dentro todo lo necesario para comprobarlo sin la aplicación ni la base de
 contenido de la detección, sello, anclajes, historial de estado y la cadena de eventos con
 sus hashes. El número de versión de canonicalización viaja dentro para que un paquete
 antiguo se siga verificando cuando el contrato evolucione.
+
+Versión 3: añade la misión y la observación de las que salió la detección. El enlace lo cubre
+el hash del paquete, no el sello: cambiar lo que cubre el sello invalidaría los ya emitidos.
 """
 from __future__ import annotations
 
@@ -12,17 +15,38 @@ from datetime import datetime, timezone
 from castuo.common.canonical import CANON_VERSION, normalise, sha256_hex
 from castuo.export.seal import detection_canonical_payload
 
-PACKAGE_VERSION = 2
+PACKAGE_VERSION = 3
 
 
 def build_package(*, detection, asset, asset_status, status_history, proposals, reviews,
-                  seal, anchors, trace_events) -> dict:
+                  seal, anchors, trace_events, mission=None, observation=None) -> dict:
     """`generated_at` y `package_hash` quedan fuera del hash: no son contenido."""
+    if detection.observation_id is not None and (mission is None or observation is None):
+        raise ValueError("la detección salió de un vuelo: faltan su misión y su observación")
     content = {
         "canon_version": CANON_VERSION,
         "package_version": PACKAGE_VERSION,
         "detection_id": str(detection.detection_id),
         "detection": normalise(detection_canonical_payload(detection)),
+        "detection_observation_id": normalise(detection.observation_id),
+        "mission": normalise({
+            "mission_id": mission.mission_id, "forest_ref": mission.forest_ref,
+            "aircraft": mission.aircraft, "payload": mission.payload.value,
+            "planned_agl_m": mission.planned_agl_m, "overlap_pct": mission.overlap_pct,
+            "authorization_ref": mission.authorization_ref, "operator": mission.operator,
+            "extractor_version": mission.extractor_version,
+            "source_event_id": mission.source_event_id, "flown_at": mission.flown_at,
+            "schema_version": mission.schema_version, "origen": mission.origen,
+        }) if mission is not None else None,
+        "observation": normalise({
+            "observation_id": observation.observation_id, "mission_id": observation.mission_id,
+            "asset_id": observation.asset_id, "unit_ref": observation.unit_ref,
+            "descriptors": observation.descriptors, "geometry": observation.geometry,
+            "quality": observation.quality,
+            "extractor_version": observation.extractor_version,
+            "observed_at": observation.observed_at,
+            "schema_version": observation.schema_version, "origen": observation.origen,
+        }) if observation is not None else None,
         "asset": normalise({
             "asset_id": asset.asset_id, "asset_type": asset.asset_type,
             "geometry": asset.geometry, "owner_ref": asset.owner_ref,
