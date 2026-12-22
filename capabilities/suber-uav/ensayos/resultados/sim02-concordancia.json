@@ -1,0 +1,377 @@
+{
+ "ensayo": "SIM-02",
+ "filas": [
+  {
+   "azar": 0.2083,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.4596,
+    "0.7": 0.6107,
+    "0.8": 0.7165,
+    "0.9": 0.8329
+   },
+   "umbral": 0.6,
+   "unidades": 4
+  },
+  {
+   "azar": 0.1667,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.3996,
+    "0.7": 0.5575,
+    "0.8": 0.6666,
+    "0.9": 0.8014
+   },
+   "umbral": 0.7,
+   "unidades": 4
+  },
+  {
+   "azar": 0.1667,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.3996,
+    "0.7": 0.5575,
+    "0.8": 0.6666,
+    "0.9": 0.8014
+   },
+   "umbral": 0.8,
+   "unidades": 4
+  },
+  {
+   "azar": 0.175,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.4737,
+    "0.7": 0.657,
+    "0.8": 0.7742,
+    "0.9": 0.8995
+   },
+   "umbral": 0.6,
+   "unidades": 5
+  },
+  {
+   "azar": 0.1167,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.3663,
+    "0.7": 0.544,
+    "0.8": 0.6743,
+    "0.9": 0.829
+   },
+   "umbral": 0.7,
+   "unidades": 5
+  },
+  {
+   "azar": 0.0667,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.2378,
+    "0.7": 0.3872,
+    "0.8": 0.5103,
+    "0.9": 0.6888
+   },
+   "umbral": 0.8,
+   "unidades": 5
+  },
+  {
+   "azar": 0.1208,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.4245,
+    "0.7": 0.6346,
+    "0.8": 0.7725,
+    "0.9": 0.9036
+   },
+   "umbral": 0.6,
+   "unidades": 6
+  },
+  {
+   "azar": 0.0681,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.2978,
+    "0.7": 0.4903,
+    "0.8": 0.6404,
+    "0.9": 0.8219
+   },
+   "umbral": 0.7,
+   "unidades": 6
+  },
+  {
+   "azar": 0.0292,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.1592,
+    "0.7": 0.3015,
+    "0.8": 0.4429,
+    "0.9": 0.6553
+   },
+   "umbral": 0.8,
+   "unidades": 6
+  },
+  {
+   "azar": 0.0833,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.3856,
+    "0.7": 0.6253,
+    "0.8": 0.7712,
+    "0.9": 0.9154
+   },
+   "umbral": 0.6,
+   "unidades": 7
+  },
+  {
+   "azar": 0.044,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.2515,
+    "0.7": 0.47,
+    "0.8": 0.6334,
+    "0.9": 0.8325
+   },
+   "umbral": 0.7,
+   "unidades": 7
+  },
+  {
+   "azar": 0.0171,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.1264,
+    "0.7": 0.2854,
+    "0.8": 0.4276,
+    "0.9": 0.6734
+   },
+   "umbral": 0.8,
+   "unidades": 7
+  },
+  {
+   "azar": 0.0575,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.3432,
+    "0.7": 0.6101,
+    "0.8": 0.7726,
+    "0.9": 0.9217
+   },
+   "umbral": 0.6,
+   "unidades": 8
+  },
+  {
+   "azar": 0.0288,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.2206,
+    "0.7": 0.4596,
+    "0.8": 0.6371,
+    "0.9": 0.8499
+   },
+   "umbral": 0.7,
+   "unidades": 8
+  },
+  {
+   "azar": 0.0109,
+   "azar_metodo": "exacto",
+   "relacion": {
+    "0.5": 0.1082,
+    "0.7": 0.2797,
+    "0.8": 0.4395,
+    "0.9": 0.706
+   },
+   "umbral": 0.8,
+   "unidades": 8
+  },
+  {
+   "azar": 0.0338,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.3334,
+    "0.7": 0.6415,
+    "0.8": 0.8194,
+    "0.9": 0.9574
+   },
+   "umbral": 0.6,
+   "unidades": 10
+  },
+  {
+   "azar": 0.0131,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.1814,
+    "0.7": 0.4473,
+    "0.8": 0.6594,
+    "0.9": 0.8887
+   },
+   "umbral": 0.7,
+   "unidades": 10
+  },
+  {
+   "azar": 0.0033,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.076,
+    "0.7": 0.2379,
+    "0.8": 0.4278,
+    "0.9": 0.7304
+   },
+   "umbral": 0.8,
+   "unidades": 10
+  },
+  {
+   "azar": 0.0207,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.3055,
+    "0.7": 0.6463,
+    "0.8": 0.8458,
+    "0.9": 0.9737
+   },
+   "umbral": 0.6,
+   "unidades": 12
+  },
+  {
+   "azar": 0.0063,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.1533,
+    "0.7": 0.438,
+    "0.8": 0.678,
+    "0.9": 0.9167
+   },
+   "umbral": 0.7,
+   "unidades": 12
+  },
+  {
+   "azar": 0.0014,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0491,
+    "0.7": 0.208,
+    "0.8": 0.4229,
+    "0.9": 0.7608
+   },
+   "umbral": 0.8,
+   "unidades": 12
+  },
+  {
+   "azar": 0.0103,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.2796,
+    "0.7": 0.6716,
+    "0.8": 0.8725,
+    "0.9": 0.9873
+   },
+   "umbral": 0.6,
+   "unidades": 15
+  },
+  {
+   "azar": 0.0029,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.1241,
+    "0.7": 0.4414,
+    "0.8": 0.7119,
+    "0.9": 0.9501
+   },
+   "umbral": 0.7,
+   "unidades": 15
+  },
+  {
+   "azar": 0.0003,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0338,
+    "0.7": 0.186,
+    "0.8": 0.4153,
+    "0.9": 0.8077
+   },
+   "umbral": 0.8,
+   "unidades": 15
+  },
+  {
+   "azar": 0.003,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.252,
+    "0.7": 0.6952,
+    "0.8": 0.9115,
+    "0.9": 0.9962
+   },
+   "umbral": 0.6,
+   "unidades": 20
+  },
+  {
+   "azar": 0.0005,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0886,
+    "0.7": 0.4318,
+    "0.8": 0.745,
+    "0.9": 0.975
+   },
+   "umbral": 0.7,
+   "unidades": 20
+  },
+  {
+   "azar": 0.0,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0141,
+    "0.7": 0.1444,
+    "0.8": 0.4084,
+    "0.9": 0.8519
+   },
+   "umbral": 0.8,
+   "unidades": 20
+  },
+  {
+   "azar": 0.0003,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.1933,
+    "0.7": 0.7446,
+    "0.8": 0.9587,
+    "0.9": 0.9994
+   },
+   "umbral": 0.6,
+   "unidades": 30
+  },
+  {
+   "azar": 0.0,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0442,
+    "0.7": 0.4168,
+    "0.8": 0.8067,
+    "0.9": 0.9925
+   },
+   "umbral": 0.7,
+   "unidades": 30
+  },
+  {
+   "azar": 0.0,
+   "azar_metodo": "simulacion",
+   "relacion": {
+    "0.5": 0.0028,
+    "0.7": 0.0894,
+    "0.8": 0.3916,
+    "0.9": 0.9137
+   },
+   "umbral": 0.8,
+   "unidades": 30
+  }
+ ],
+ "metrica": "spearman sin empates",
+ "minimo_de_unidades_entre_las_probadas": {
+  "umbral 0.60, azar < 0.01": 20,
+  "umbral 0.60, azar < 0.05": 10,
+  "umbral 0.70, azar < 0.01": 12,
+  "umbral 0.70, azar < 0.05": 7,
+  "umbral 0.80, azar < 0.01": 10,
+  "umbral 0.80, azar < 0.05": 6
+ },
+ "origen": "simulado",
+ "replicas": 20000,
+ "semilla": 20261222
+}

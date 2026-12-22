@@ -1,0 +1,236 @@
+{
+ "comprobaciones": {
+  "cumplen": 18,
+  "total": 31
+ },
+ "decisiones": {
+  "BLOCKED": 7,
+  "FAIL": 3,
+  "PASS": 0
+ },
+ "ensayo": "INT-UAV",
+ "migraciones": 9,
+ "origen": "simulado",
+ "pruebas": [
+  {
+   "bloqueo": "no hay entidad de plan: lo previsto y lo volado comparten fila en uav_mission",
+   "clase_de_bloqueo": "software",
+   "comprobaciones": [
+    {
+     "cumple": true,
+     "que": "existe la misión con altura y solape previstos"
+    },
+    {
+     "cumple": false,
+     "que": "el plan es una entidad distinta de la ejecución"
+    }
+   ],
+   "criterio": "Plan y ejecución quedan separados y relacionados",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-01",
+   "prueba": "Plan frente a ejecución"
+  },
+  {
+   "bloqueo": "no hay sensores ni umbral de desfase pactado en F0",
+   "clase_de_bloqueo": "externo",
+   "comprobaciones": [],
+   "criterio": "Tiempo y posición asociados sin desfase superior a F0",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-02",
+   "prueba": "Captura sincronizada"
+  },
+  {
+   "bloqueo": "no hay componente de volcado ni estación móvil identificada",
+   "clase_de_bloqueo": "software",
+   "comprobaciones": [],
+   "criterio": "Transferencia íntegra, verificada y reintentable",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-03",
+   "prueba": "Volcado de jornada"
+  },
+  {
+   "bloqueo": "no hay conjunto etiquetado; el modelo actual es un sustituto determinista",
+   "clase_de_bloqueo": "externo",
+   "comprobaciones": [],
+   "criterio": "Candidatos y conteos contrastables con la referencia",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-04",
+   "prueba": "Detección e inventario"
+  },
+  {
+   "bloqueo": "no hay entidad donde una persona confirme o rechace el emparejamiento",
+   "clase_de_bloqueo": "software",
+   "comprobaciones": [
+    {
+     "cumple": true,
+     "que": "el emparejamiento produce propuesta"
+    },
+    {
+     "cumple": true,
+     "que": "la propuesta no asigna identidad por sí sola"
+    },
+    {
+     "cumple": false,
+     "que": "existe dónde registrar la confirmación humana"
+    }
+   ],
+   "criterio": "Propuesta automática separada de confirmación humana",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-05",
+   "prueba": "Reidentificación"
+  },
+  {
+   "bloqueo": "no hay indicadores implementados ni protocolo técnico",
+   "clase_de_bloqueo": "externo",
+   "comprobaciones": [],
+   "criterio": "Indicadores sin diagnóstico automático y con revisión",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-06",
+   "prueba": "Observación sanitaria"
+  },
+  {
+   "bloqueo": null,
+   "clase_de_bloqueo": null,
+   "comprobaciones": [
+    {
+     "cumple": true,
+     "que": "un corte antes de confirmar no deja observaciones a medias"
+    },
+    {
+     "cumple": true,
+     "que": "400 observaciones enviadas 960 veces en desorden quedan en 400"
+    },
+    {
+     "cumple": true,
+     "que": "ninguna observación cambia de contenido"
+    },
+    {
+     "cumple": true,
+     "que": "la cadena del dispositivo sigue siendo verificable"
+    },
+    {
+     "cumple": false,
+     "que": "reenviar una detección no la duplica"
+    },
+    {
+     "cumple": false,
+     "que": "reenviar una detección no añade otro evento de traza"
+    },
+    {
+     "cumple": false,
+     "que": "la traza conserva la hora de captura, no la de recepción"
+    }
+   ],
+   "criterio": "Sin pérdida, duplicados ni alteración de secuencia",
+   "decision": "FAIL",
+   "id": "INT-UAV-07",
+   "prueba": "Trabajo sin conexión"
+  },
+  {
+   "bloqueo": null,
+   "clase_de_bloqueo": null,
+   "comprobaciones": [
+    {
+     "cumple": true,
+     "que": "1. parcela creada"
+    },
+    {
+     "cumple": false,
+     "que": "1. campaña creada"
+    },
+    {
+     "cumple": true,
+     "que": "2. protocolo y umbral registrados antes del cálculo"
+    },
+    {
+     "cumple": false,
+     "que": "3. plan de misión registrado aparte de la ejecución"
+    },
+    {
+     "cumple": true,
+     "que": "4. descriptor y geometría registrados (simulados; sin imagen)"
+    },
+    {
+     "cumple": false,
+     "que": "5. original conservado con su huella"
+    },
+    {
+     "cumple": false,
+     "que": "6. calibración registrada y vinculada"
+    },
+    {
+     "cumple": true,
+     "que": "7. detección candidata producida"
+    },
+    {
+     "cumple": true,
+     "que": "8. detección asociada a la parcela"
+    },
+    {
+     "cumple": true,
+     "que": "8. la detección apunta a la observación de la que salió"
+    },
+    {
+     "cumple": true,
+     "que": "9. revisión humana registrada después del sello"
+    },
+    {
+     "cumple": true,
+     "que": "10. paquete generado y marcado como simulado"
+    },
+    {
+     "cumple": false,
+     "que": "10. el paquete contiene la misión"
+    },
+    {
+     "cumple": false,
+     "que": "10. el paquete contiene la observación"
+    },
+    {
+     "cumple": true,
+     "que": "11. el verificador externo acepta el paquete"
+    },
+    {
+     "cumple": true,
+     "que": "11. el verificador externo rechaza el paquete alterado"
+    },
+    {
+     "cumple": true,
+     "que": "12. repetir la ingesta de parcela y observación no duplica"
+    }
+   ],
+   "criterio": "Recorrido de evidencia completo y verificable",
+   "decision": "FAIL",
+   "id": "INT-UAV-08",
+   "prueba": "Trazabilidad de una observación"
+  },
+  {
+   "bloqueo": null,
+   "clase_de_bloqueo": null,
+   "comprobaciones": [
+    {
+     "cumple": false,
+     "que": "la propuesta registra quién la hace"
+    },
+    {
+     "cumple": false,
+     "que": "aceptar la propia propuesta se rechaza"
+    }
+   ],
+   "criterio": "Rechazo de autoaprobación",
+   "decision": "FAIL",
+   "id": "INT-UAV-09",
+   "prueba": "Separación maker-checker"
+  },
+  {
+   "bloqueo": "no hay revisor independiente designado",
+   "clase_de_bloqueo": "externo",
+   "comprobaciones": [],
+   "criterio": "Revisor distinto examina y emite resultado",
+   "decision": "BLOCKED",
+   "id": "INT-UAV-10",
+   "prueba": "Revisión independiente"
+  }
+ ],
+ "semilla": 20261222
+}

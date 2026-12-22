@@ -97,7 +97,7 @@ def main() -> int:
     print("-" * 74)
     print("RESULTADO")
     print("-" * 74)
-    print(f"  Método               : vecino mutuo más cercano v{r.metric_version}")
+    print(f"  Método               : pares de menor distancia v{r.metric_version}")
     print(f"  Pies vuelo 1 / 2     : {r.total_a} / {r.total_b}")
     print(f"  Emparejados          : {len(r.emparejadas)}")
     print(f"  Tasa de reencuentro  : {r.tasa_reencuentro:.4f}")

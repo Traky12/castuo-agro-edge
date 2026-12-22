@@ -6,10 +6,15 @@ inventario caro.
 
 Método, declarado antes de mirar ningún dato:
 
-- Se emparejan observaciones por **vecino mutuo más cercano** dentro de una tolerancia
-  pactada de antemano. Mutuo, y no «el más cercano de A en B», porque el segundo criterio
-  no es simétrico: invirtiendo las misiones daría otro resultado, y una métrica que depende
-  del orden en que se pasan los argumentos no vale para un gate.
+- Se emparejan observaciones por **pares de menor distancia**, sin repetir ninguna, dentro
+  de una tolerancia pactada de antemano: se ordenan todos los pares posibles y se va
+  cogiendo el más cercano que siga libre. Es simétrico: invertir las misiones da el mismo
+  resultado, y una métrica que dependiera del orden de los argumentos no valdría para un
+  gate. **No es** vecino mutuo más cercano, como decía este texto hasta el 2026-12-22: un
+  pie cuyo vecino ya está cogido puede quedarse con el segundo. El ensayo SIM-01 compara
+  los dos; no se cambia el algoritmo porque el mutuo quita pocos falsos y pierde aciertos.
+- La tasa de reencuentro cuenta parejas, **no parejas correctas**. Sin una referencia física
+  (pies marcados) no hay forma de saber cuántas son falsas. Ver `ensayos/`.
 - Los empates se rompen por `unit_ref` ascendente, de modo que el resultado es determinista.
 - La distancia es euclídea sobre las coordenadas del WKT. **No es distancia geodésica**: es
   válida si las coordenadas están proyectadas en metros, y engañosa si están en grados. La
@@ -94,7 +99,7 @@ def _clave(obs) -> str:
 
 
 def reidentificar(observaciones_a, observaciones_b, *, tolerancia_m: float) -> Reidentificacion:
-    """Empareja por vecino mutuo más cercano dentro de `tolerancia_m`.
+    """Empareja por pares de menor distancia, sin repetir, dentro de `tolerancia_m`.
 
     `observaciones_a` y `observaciones_b` son iterables de objetos con `unit_ref` y
     `geometry`. La tolerancia es obligatoria y debe ser positiva.

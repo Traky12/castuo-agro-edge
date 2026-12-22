@@ -14,7 +14,7 @@ import pytest
 
 from castuo.export.seal import SealRepository
 from castuo.ranking import service
-from castuo.ranking.repository import ContrastRepository
+from castuo.ranking.repository import ContrastRepository, OrdenDeOtroRanking
 
 pytestmark = pytest.mark.integration
 
@@ -182,3 +182,29 @@ def test_hitting_the_wall_does_not_destroy_the_caller_transaction(owner_conn, pr
         orden={"rodal-C": 1, "rodal-A": 2, "rodal-B": 3, "rodal-D": 4})
     assert repo.compute_concordance(ranking_id=ranking,
                                     expert_ranking_id=experto)["verdict"] == "supera"
+
+
+def test_an_expert_order_cannot_be_reused_against_another_ranking(owner_conn, protocolo, ranking):
+    """El muro tiene que cubrir también la salida, no solo la entrada.
+
+    El sello impide cargar el orden del experto antes de tiempo, pero la concordancia se
+    calculaba con cualquier par de identificadores. Bastaba construir un segundo ranking
+    después de ver el orden del experto, sin sellarlo, y contrastarlo contra ese mismo
+    orden para obtener un «supera».
+    """
+    repo = ContrastRepository(owner_conn)
+    SelloDeRanking(owner_conn).seal_ranking(ranking, repo.ranking(ranking)["content_hash"])
+    orden_inverso = {"rodal-D": 1, "rodal-B": 2, "rodal-A": 3, "rodal-C": 4}
+    experto = repo.store_expert_ranking(
+        ranking_id=ranking, actor=uuid.uuid4(), orden=orden_inverso)
+
+    # Segundo ranking, hecho a medida del orden ya conocido y sin sellar.
+    a_medida = [{**u, "perimetro_rel": 1 - u["perimetro_rel"],
+                 "altura_rel": 1 - u["altura_rel"]} for u in UNIDADES]
+    tramposo = repo.store_ranking(service.rank(a_medida), protocol_id=protocolo)
+
+    with pytest.raises(OrdenDeOtroRanking):
+        repo.compute_concordance(ranking_id=tramposo, expert_ranking_id=experto)
+    assert owner_conn.execute(
+        "SELECT count(*) FROM concordance WHERE ranking_id = %s", (tramposo,)
+    ).fetchone()[0] == 0

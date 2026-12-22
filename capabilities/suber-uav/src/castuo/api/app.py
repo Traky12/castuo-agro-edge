@@ -26,7 +26,7 @@ from castuo.export.seal import SealRepository
 from castuo.inventory.repository import InventoryRepository
 from castuo.inventory.status import AssetStatusRepository
 from castuo.ranking import service as ranking_service
-from castuo.ranking.repository import ContrastRepository
+from castuo.ranking.repository import ContrastRepository, OrdenDeOtroRanking
 from castuo.review.models import ReviewRepository
 from castuo.storage.connection import connect_owner
 from castuo.traceability import events as ev
@@ -226,6 +226,8 @@ def calcular_concordancia(ranking_id: uuid.UUID, expert_ranking_id: uuid.UUID,
     try:
         resultado = repo.compute_concordance(
             ranking_id=ranking_id, expert_ranking_id=expert_ranking_id)
+    except OrdenDeOtroRanking as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
     except OrdersDoNotMatch as exc:
         raise HTTPException(status_code=422, detail=str(exc))
     return {k: (str(v) if isinstance(v, (Decimal, uuid.UUID)) else v)

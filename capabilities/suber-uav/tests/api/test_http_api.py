@@ -205,3 +205,20 @@ def test_the_verifier_service_runs_the_same_script_a_third_party_would(cliente, 
     assert r.status_code == 200
     assert r.json()["integro"] is False
     assert "canonicalización no soportada" in r.json()["errores"][0]
+
+
+def test_an_expert_order_from_another_ranking_is_refused_with_409(cliente, clave):
+    """La misma regla vista por HTTP: el contraste ciego no se puede recomponer a posteriori."""
+    protocolo = _protocolo(cliente, clave)
+    sellado = _ranking(cliente, clave, protocolo)["ranking_id"]
+    cliente.post(f"/v1/rankings/{sellado}/seal", headers=cab(clave))
+    experto = cliente.post(
+        f"/v1/rankings/{sellado}/expert-order", headers=cab(clave),
+        json={"orden": {"rodal-C": 1, "rodal-A": 2, "rodal-B": 3, "rodal-D": 4}},
+    ).json()["expert_ranking_id"]
+
+    otro = _ranking(cliente, clave, protocolo)["ranking_id"]      # sin sellar
+    r = cliente.post(f"/v1/rankings/{otro}/concordance", headers=cab(clave),
+                     params={"expert_ranking_id": experto})
+    assert r.status_code == 409
+    assert "CASTUO_BLIND" in r.json()["detail"]

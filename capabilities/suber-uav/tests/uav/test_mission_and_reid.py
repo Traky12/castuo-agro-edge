@@ -8,6 +8,8 @@ import psycopg
 import pytest
 
 from castuo.common.origen import Origen
+from castuo.detection import service as deteccion
+from castuo.detection.repository import DetectionRepository
 from castuo.uav.models import ESCALERA, Payload, peldano
 from castuo.uav.reidentificacion import (
     GeometriaNoSoportada,
@@ -214,3 +216,20 @@ def test_g1_en_seco_sobre_dos_misiones_persistidas(app_conn):
     assert len(r.emparejadas) == 9
     assert r.solo_en_a == ("U-007",)
     assert r.tasa_reencuentro == pytest.approx(0.9)
+
+
+@pytest.mark.integration
+def test_la_deteccion_guarda_la_observacion_de_la_que_salio(app_conn):
+    """La columna existe desde 0009, pero el repositorio no la escribía: el vínculo entre
+    vuelo y detección quedaba siempre a nulo."""
+    mid = _mision(app_conn, "-enlace")
+    obs, _ = ObservationRepository(app_conn).record(
+        mission_id=mid, unit_ref="A-010", descriptors={}, quality=Decimal("1.0"),
+        extractor_version="0.1.0", geometry="POINT(1 1)")
+    det = DetectionRepository(app_conn).add(
+        deteccion.infer({"evidence_id": "ev-enlace"}), evidence_id="ev-enlace",
+        observation_id=obs.observation_id)
+    guardada = app_conn.execute(
+        "SELECT observation_id FROM detection WHERE detection_id = %s",
+        (det.detection_id,)).fetchone()[0]
+    assert guardada == obs.observation_id
