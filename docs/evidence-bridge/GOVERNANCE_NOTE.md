@@ -1,46 +1,53 @@
 # Evidence Bridge (EB-POC-001) — nota de gobernanza
 
-## Qué es esto
+## Qué es
 
-`evidence_bridge/` es un PoC técnico interno y aislado que explora si CASTÚO-SYSTEM
-puede capturar, dar procedencia, y exportar como evidencia revisable una desviación
-de cultivo — sin sustituir ningún SaaS de cultivo ni QMS existente de un tercero.
+`evidence_bridge/` es un PoC técnico interno y aislado para explorar la captura, procedencia y exportación local de telemetría y desviaciones de cultivo, usando exclusivamente fixtures sintéticas. No sustituye a un SaaS de cultivo, un QMS, un laboratorio, una autoridad sanitaria ni un revisor humano.
 
-## Por qué vive en `castuo-agro-edge` y no en otro repo
+## Por qué vive en `castuo-agro-edge`
 
-Antes de escribir código se revisó el ecosistema para no crear arquitectura paralela
-donde ya existiera una capa reutilizable (principio de gobernanza CASTÚO-SYSTEM):
+- `Castuo-system` mantiene la autoridad técnica, los contratos transversales y las decisiones de promoción.
+- `castuo-evidence` mantiene esquemas/paquetes de evidencia y sus límites de procedencia.
+- `castuo-e3-001` proporciona verificación offline de paquetes y un protocolo separado de replay externo S-001A.
+- `castuo-agro-edge` contiene la ingesta y continuidad edge. `evidence_bridge/` está aislado; no debe asumirse que sea la cola canónica del gateway MQTT ni que esté federado con `BufferDB`/`SyncWorker`.
 
-- **`Castuo-system`** ya tiene un patrón de hash+manifest+procedencia (SEV,
-  `scripts/evidence/generate_sev.py`; Digital Thread,
-  `docs/evidence/DIGITAL-THREAD.md`) — pero cubre *commits de CI/CD y documentos*,
-  no telemetría de cultivo ni desviaciones de QMS. Los gates de campo G2/G3 siguen
-  `Pendiente`: este PoC no depende de ellos ni afirma cerrarlos.
-- **`Cast-o`**, **`castuo-evidence`**, **`castuo-e3-001`** son un motor de testing y
-  paquetes de evidencia **congelados** de un benchmark puntual (S-001A,
-  `PROMOTION: BLOCKED`) — no son infraestructura operativa de ingesta.
-- **`castuo-agro-edge`** es el repo edge/telemetría canónico (frente a
-  `castuo-offline-field-operations`, sin código): ya tiene cola SQLite offline
-  (`gateway/buffering/store.py`), gateway MQTT y un stub de sincronización
-  (`gateway/sync/upstream.py`). Es la base más cercana a lo que este PoC necesita
-  (continuidad offline, telemetría), así que se construye aquí, en un paquete
-  aislado (`evidence_bridge/`) que no toca `telemetry_queue` ni el daemon
-  `BufferDB`/`SyncWorker` de `gateway/mqtt/`.
+## Estado observado del código
 
-## Estado de madurez
+Snapshot de referencia: `main` en `e862cbe1446ba92b1819032dc3c13f23a1b3f3ea` (2026-12-28). Antes de promover un claim, volver a comprobar el SHA de HEAD y la evidencia del mismo SHA.
 
-Según la escalera de `docs/CASTUO_ARCHITECTURE_GOVERNANCE.md`
-(`DOCUMENTED → IMPLEMENTED → TESTED → VALIDATED → PILOT → OPERATIONAL`):
+| Área | Estado observado | Límite |
+|---|---|---|
+| Esquemas, ingesta, validación y procedencia por evento | Código presente | Fixtures y payloads sintéticos; no validación de campo. |
+| Cola SQLite `evidence_bridge_events` | Código presente | Cola separada; idempotencia básica por `event_id`; no conserva conflictos de payload distinto ni ACK append-only. |
+| `export_pack.py` | Código presente | Exportación local de `events.jsonl` + `manifest.json`; resultado `EXPORTED_LOCAL_UNREVIEWED`. |
+| `verify_pack.py` | Código presente | Integridad local; resultado `VALID_LOCAL_INTEGRITY_ONLY`; no identidad ni independencia externa. |
+| `reconcile.py` / `timeline.py` | `NOT_IMPLEMENTED` | Duplicados de origen, gaps, retrasos y timeline pendiente. |
+| Integración con MQTT/BufferDB/SyncWorker | `PENDING` | No hay decisión de cola canónica ni prueba de sincronización E2E. |
+| Integración con EvidenceObject 2.0.0 y e3bundle | `PENDING` | Sin wrapper interoperable exact-HEAD demostrado. |
 
-- Esquemas, fixtures, ingesta, validación, procedencia (hash) y continuidad offline:
-  **IMPLEMENTED + TESTED** (tests sintéticos locales).
-- Reconciliación, timeline, exportación de Evidence Pack y verificación
-  independiente: **DOCUMENTED** solamente (stubs, iteración 2).
-- **Nada de esto está `VALIDATED`, `PILOT` ni `OPERATIONAL`.** No hay dato real de
-  ningún cliente, no hay integración con un SaaS o QMS real, no hay validación
-  GxP/GMP. Ver `SCOPE_AND_EXCLUSIONS.md`.
+## Pruebas y madurez
 
-## Decisión pendiente
+Existen fuentes de tests sintéticos en `tests/unit/evidence_bridge/` para ingesta, procedencia, cola y paquete local. La presencia de dichos tests no prueba que se hayan ejecutado con éxito en el HEAD actual. Un estado `TESTED` requiere run/log con SHA exacto, entorno, comandos, exit code y revisión.
 
-La fusión/promoción de esta rama es una decisión humana, no automática — usar
-`decision-template.md` para registrar `NO_FIT` / `GAP_CONFIRMED` / `PILOT_AUTHORIZED`.
+- `IMPLEMENTED_LOCAL`: solo para funciones cuyo código está presente en el SHA indicado.
+- `TESTED`: solo cuando exista resultado reproducible del mismo SHA.
+- `VALIDATED`, `PILOT` y `OPERATIONAL`: no reclamados.
+
+El verificador local informa `VALID_LOCAL_INTEGRITY_ONLY`, `promotion=BLOCKED` e `independent_review=PENDING`. Este resultado no es certificación, replay externo ni validación de contenido físico.
+
+## Límites
+
+- Solo fixtures/datos sintéticos no personales en esta iteración.
+- Sin escritura a SaaS/QMS, actuadores, decisiones de lote, sincronización externa, producción ni datos CTAEX/cliente.
+- Sin afirmaciones de aislamiento multi-tenant, confianza de firmantes o operación de campo.
+- El hash demuestra consistencia de bytes según el perfil; no demuestra verdad, identidad civil, hora fiable ni aprobación.
+
+## Decisiones pendientes
+
+1. Ratificar contrato transversal Edge → Evidence → e3bundle en el Core y asignar implementador y revisor distintos.
+2. Decidir qué cola offline es canónica frente a MQTT/BufferDB/SyncWorker.
+3. Diseñar conflicto durable, recibos append-only, tenant context, perfil de hash versionado y límites de recursos.
+4. Actualizar los módulos `reconcile.py` y `timeline.py` solo tras aprobación del alcance y pruebas negativas.
+5. Mantener la decisión de promoción en Core, con maker-checker humano.
+
+La fusión o promoción de cualquier cambio es una decisión humana y separada de la existencia del código.

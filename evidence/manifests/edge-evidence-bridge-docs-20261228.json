@@ -1,0 +1,41 @@
+{
+  "schema": "castuo.document-set.sha256.v1",
+  "created_at": "2026-12-28",
+  "repository": "Traky12/castuo-agro-edge",
+  "base_commit": "e862cbe1446ba92b1819032dc3c13f23a1b3f3ea",
+  "scope": "FIVE_GOVERNANCE_DOCUMENTS_ONLY_NOT_FULL_REPOSITORY_TREE",
+  "hash_algorithm": "SHA-256",
+  "aggregate_method": "SHA-256(UTF-8(path + TAB + file_sha256 + LF), sorted by relative path)",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "docs/evidence-bridge/GOVERNANCE_NOTE.md",
+      "bytes": 3967,
+      "sha256": "aa944ce62e7555a49e3dc4ab24139c3d20ac0188f8253a513224a3cd60e51f59"
+    },
+    {
+      "path": "docs/evidence-bridge/SCOPE_AND_EXCLUSIONS.md",
+      "bytes": 2988,
+      "sha256": "eb119cfe927afcb3499e6fe4a37586f41487cb0808cd0a3697b2934b11d4c462"
+    },
+    {
+      "path": "docs/evidence-bridge/data-flow.md",
+      "bytes": 2248,
+      "sha256": "b203cdd5380606c16607faf2660ee9e5ec431e9fc22de9b66342a5844b62a16c"
+    },
+    {
+      "path": "docs/evidence-bridge/test-plan.md",
+      "bytes": 3265,
+      "sha256": "eda6549bab21c94a0c45808fc1cdf27d04c257cc1bbb8d8c76266c88caaf06d4"
+    },
+    {
+      "path": "docs/evidence-bridge/threat-model.md",
+      "bytes": 3397,
+      "sha256": "1b7429298793a74f9209133c13f0ad00fd66248c709ed80e55c800ffa395229c"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "aggregate_sha256": "08c5290f48bb98814b45098330f541a1723a0c4610d99653b93b722a00fb59bc",
+  "export_status": "NOT_EXPORTED",
+  "verification_status": "LOCAL_HASH_RECOMPUTED"
+}
