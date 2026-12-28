@@ -25,17 +25,17 @@
     },
     {
       "path": "docs/evidence-bridge/test-plan.md",
-      "bytes": 3265,
-      "sha256": "eda6549bab21c94a0c45808fc1cdf27d04c257cc1bbb8d8c76266c88caaf06d4"
+      "bytes": 3275,
+      "sha256": "65155efed6a07f886fd22c8b6183f3036f4e6635e7483c18f273c5a6dc6af35c"
     },
     {
       "path": "docs/evidence-bridge/threat-model.md",
-      "bytes": 3397,
-      "sha256": "1b7429298793a74f9209133c13f0ad00fd66248c709ed80e55c800ffa395229c"
+      "bytes": 3398,
+      "sha256": "063187fd1f8bff2959eace5ed17305b2f4d9a0ab3e9ac6b9f0be0137e5c3e917"
     }
   ],
   "manifest_self_excluded": true,
-  "aggregate_sha256": "08c5290f48bb98814b45098330f541a1723a0c4610d99653b93b722a00fb59bc",
+  "aggregate_sha256": "e72380ccf2f95c1ba9d310a7f9bc98c250822e73b1b22e67a6e68f5c74892560",
   "export_status": "NOT_EXPORTED",
-  "verification_status": "LOCAL_HASH_RECOMPUTED"
+  "verification_status": "GITHUB_BLOB_READBACK_SHA256_RECOMPUTED"
 }
