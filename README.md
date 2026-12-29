@@ -142,7 +142,7 @@ This repository is the edge/IoT adapter surface for local telemetry and rural co
 
 - **Canonical technical state, governance and promotion decisions:** [Traky12/Castuo-system](https://github.com/Traky12/Castuo-system) (private authority).
 - **Public offline evidence verification:** [castuo-e3-001 / e3bundle](https://github.com/Traky12/castuo-e3-001). It verifies declared file integrity and signatures; it is not a certification authority or a source of field evidence by itself.
-- **Assurance and CI tooling:** [goldfish](https://github.com/Traky12/goldfish) and [Cast-o](https://github.com/Traky12/Cast-o); local or automated results remain bounded to their recorded checks.
+- **Assurance and CI tooling:** goldfish (private repository) and Cast-o (private repository); local or automated results remain bounded to their recorded checks.
 - **castuo-evolution:** experimental/historical governance material; it is not the current technical authority for this repository.
 
 ### Current evidence boundary
