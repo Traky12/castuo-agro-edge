@@ -1,0 +1,18 @@
+{
+  "manifest_version": "1.0",
+  "generated_at": "2026-12-22",
+  "scope": "changeset",
+  "file_count": 1,
+  "total_utf8_bytes": 4692,
+  "files": [
+    {
+      "path": "docs/castuo-system-integration.md",
+      "sha256": "8c597b0d3cd15c6ff06ce5e07039c1213792847a65aded9c5be4e4252906045e",
+      "utf8_bytes": 4692
+    }
+  ],
+  "aggregate_algorithm": "SHA256(UTF8(path + TAB + file_sha256 + LF))",
+  "aggregate_sha256": "cf22f29c7d3cb95ae839fb8b04fcaf5d2ec53bb029bd0298945a4c6a2354a81a",
+  "manifest_self_hashed": false,
+  "status": "DOCUMENTATION_ONLY_PENDING_INDEPENDENT_REVIEW"
+}
