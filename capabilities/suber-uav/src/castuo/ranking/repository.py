@@ -14,6 +14,10 @@ from castuo.common.origen import SCHEMA_VERSION, Origen
 from castuo.contrast.concordance import METRIC_VERSION, METRICAS
 
 
+class OrdenDeOtroRanking(ValueError):
+    """El orden del experto pertenece a un ranking distinto del que se contrasta."""
+
+
 class ContrastRepository:
     def __init__(self, conn):
         self.conn = conn
@@ -120,7 +124,20 @@ class ContrastRepository:
 
         La métrica y el umbral se leen del protocolo: quien invoca esto no puede elegir
         ninguno de los dos, que es justo el punto.
+
+        El orden del experto tiene que haberse cargado para ESTE ranking. El sello previo
+        se exige al cargarlo; sin esta comprobación, un ranking posterior y sin sellar
+        podría contrastarse contra un orden ya conocido.
+        [PENDIENTE: bajarlo al motor con una clave ajena compuesta; exige migración]
         """
+        fila = self.conn.execute(
+            "SELECT ranking_id FROM expert_ranking WHERE expert_ranking_id = %s",
+            (expert_ranking_id,)).fetchone()
+        if fila is None or fila[0] != ranking_id:
+            raise OrdenDeOtroRanking(
+                f"CASTUO_BLIND: el orden experto {expert_ranking_id} no se cargó para el "
+                f"ranking {ranking_id}")
+
         protocol_id = self.conn.execute(
             "SELECT protocol_id FROM ranking WHERE ranking_id = %s", (ranking_id,)).fetchone()[0]
         protocolo = self.protocol(protocol_id)

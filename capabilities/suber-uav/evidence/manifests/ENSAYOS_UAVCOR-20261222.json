@@ -1,0 +1,115 @@
+{
+  "schema": "castuo.sha256-manifest.v1",
+  "scope": "PULL_REQUEST_CHANGESET_NOT_FULL_REPOSITORY",
+  "repository": "Traky12/castuo-agro-edge",
+  "base_sha": "bab390b6b04e4f1fc0a69f74cb24794bce941bba",
+  "date": "2026-12-22",
+  "changeset_file_count": 20,
+  "file_count": 19,
+  "total_utf8_bytes": 222808,
+  "files": [
+    {
+      "path": "capabilities/suber-uav/ensayos/INFORME-20261222.md",
+      "sha256": "0689c9347c6f26688e78ee25b6a1725cb7392a8e9370dc3da7f5cdbb497179f4",
+      "utf8_bytes": 6830
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/__init__.py",
+      "sha256": "b364d247d466a95865fcc68134acefc0e99d6944bf23b0369452b889025d93fe",
+      "utf8_bytes": 75
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/concordancia.py",
+      "sha256": "d2f5e3ff7bb5c33bd00012904d322f52e173519dc144d731e60614ec80b3205a",
+      "utf8_bytes": 4057
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/integracion.py",
+      "sha256": "69255026baad43a07ed4f9b6cfdc4925065fc9d0b9e2a70d1aa94b52a5cf2fb8",
+      "utf8_bytes": 19070
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/reidentificacion.py",
+      "sha256": "20dab3e74257fa0ce1f42aac6abe74541202144f646e96b058d93111fac29ec1",
+      "utf8_bytes": 8060
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/int-uav-08-paquete.json",
+      "sha256": "8d496f6a20fe9ab3d87594f932473125f0d6ff8d4d27e3f45872db1bbc81def1",
+      "utf8_bytes": 3817
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/int-uav.json",
+      "sha256": "62de3957f3be0cdc85dc70b382e388796ed0b52ea3f45e2a327cc46a029ad3cb",
+      "utf8_bytes": 5961
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/sim01-reidentificacion.json",
+      "sha256": "eb6346e5736e0890e303a41e1fec9e96de100f15843d15b984d7f1e940a7cd9e",
+      "utf8_bytes": 97394
+    },
+    {
+      "path": "capabilities/suber-uav/ensayos/resultados/sim02-concordancia.json",
+      "sha256": "796bda9eb1f0f85f601664c6aa20b5f41afe77635846ca015433529f0fc10cde",
+      "utf8_bytes": 6108
+    },
+    {
+      "path": "capabilities/suber-uav/pyproject.toml",
+      "sha256": "fc9bc4fb992cb1f7305b34cc15c1a8e4fc8a354bb7ded06ff2d1bb00c074c852",
+      "utf8_bytes": 585
+    },
+    {
+      "path": "capabilities/suber-uav/scripts/demo_gate_g1.py",
+      "sha256": "e1cc60113d5b047a3ad9e71984a726d5216869399a3e3307a8599961ec92cc9f",
+      "utf8_bytes": 5726
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/api/app.py",
+      "sha256": "a80bbc2bdcd76bd08652955b65d9d9d7680e9f89fdfc1efcc83fed1d9a2fb5c6",
+      "utf8_bytes": 11706
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/detection/repository.py",
+      "sha256": "05d4bbc92b32e49fb7f944fe77cc943a48ce0ea9e1622aeb0e5f3d60411531e7",
+      "utf8_bytes": 4070
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/ranking/repository.py",
+      "sha256": "e133c9034b2c60da7913a13a8f7c6ac12fe45a0ec45e29b447d5414e5fa8216f",
+      "utf8_bytes": 8607
+    },
+    {
+      "path": "capabilities/suber-uav/src/castuo/uav/reidentificacion.py",
+      "sha256": "a221765345b5b15ec5a076725ca0111b61adf329117afd892a979e2304451dc5",
+      "utf8_bytes": 5515
+    },
+    {
+      "path": "capabilities/suber-uav/tests/api/test_http_api.py",
+      "sha256": "0557332815fdc3a2107d1b54a5e3f1f5e42b94b6bc21844afd112035f7541e79",
+      "utf8_bytes": 10264
+    },
+    {
+      "path": "capabilities/suber-uav/tests/contrast/test_blind_contrast.py",
+      "sha256": "d25d0842563f2d158a1f0b7066271a834bbbc966ab0fc02eb1a56fcd60696110",
+      "utf8_bytes": 10176
+    },
+    {
+      "path": "capabilities/suber-uav/tests/ensayos/test_ensayos.py",
+      "sha256": "eaee153c88e7ab5b325ce0614f65343498451b75b9091927dae84eb041ea00dc",
+      "utf8_bytes": 4882
+    },
+    {
+      "path": "capabilities/suber-uav/tests/uav/test_mission_and_reid.py",
+      "sha256": "a10cc706999a024c9bf8299d95d62129e3082e0e875e7ad6e6848457b20da1ea",
+      "utf8_bytes": 9905
+    }
+  ],
+  "aggregate_algorithm": "SHA256(UTF8(path + TAB + file_sha256 + LF))",
+  "aggregate_sha256": "77e550ff0ef45c537ce59b287d16389e25fe8dad6a55cbd8108e81e8be0fe3bf",
+  "manifest_self_hashed": false,
+  "status": "SOFTWARE_TESTED_LOCALLY_SYNTHETIC_DATA_ONLY",
+  "remote_ci": "NOT_RUN_ACCOUNT_BILLING_LOCK",
+  "field_activity": "BLOCKED",
+  "g1": "UNCHANGED",
+  "g2": "UNCHANGED"
+}
