@@ -63,3 +63,31 @@ Este vertical se mantiene en su repositorio propietario y entrega paquetes de ev
 7. No se interpreta ningún resultado sintético como validación de campo.
 
 **Estado:** DOCUMENTED / PLAN. INT-UAV, CI, contrato completo y revisión independiente continúan pendientes. No autoriza vuelo, actividad de campo, despliegue ni promoción.
+
+
+## UAVcor — software de misión v0.2 (2026-12-30)
+
+**Referencia documental canónica:** [Castuo-system PR #906](https://github.com/Traky12/Castuo-system/pull/906), archivo [UAVCOR-SOFTWARE-MISION-SIMULADOR-V0.2-2026-12-30.md](https://github.com/Traky12/Castuo-system/blob/docs/field-ops-acceptance-2026-12-30/docs/sector/corcho/UAVCOR-SOFTWARE-MISION-SIMULADOR-V0.2-2026-12-30.md).
+
+La especificación v0.2 se incorpora como entrada de requisitos del vertical, no como código Edge. Describe un gemelo simulado, checklist de pre-misión, perfiles P0/cabezal, contingencias, registro de misión y resultados de escenarios reportados. Declara expresamente que no es firmware, que no se ha cargado en una aeronave y que sus 38 reglas siguen propuestas sin ratificar.
+
+### Estado de integración del código
+
+- El ZIP `uavcor_mision_v0.2.zip` no estaba disponible entre los archivos accesibles durante esta actualización. No se ha importado código ni se ha asignado una ruta de implementación.
+- El simulador externo es una referencia del promotor; no sustituye al código fuente ni a una reproducción local.
+- Las métricas de las 10.000 misiones y las métricas de precisión/observación son resultados reportados, no reproducidos en este repositorio ni contrastados con una aeronave real.
+- La integración de código queda BLOCKED hasta recibir el ZIP original, registrar SHA-256, revisar su contenido y dependencias, mapear sus 38 reglas y obtener revisión independiente.
+- El Excel `UAVcor_registro_progreso_correcciones_v0.3.xlsx` tampoco estaba disponible para conciliación.
+
+### Condiciones de aceptación antes de cualquier implementación
+
+1. **Recepción y procedencia:** conservar el ZIP original, registrar SHA-256, tamaño, inventario de archivos y versión de herramienta; no ejecutar contenido no inspeccionado.
+2. **Trazabilidad de las 38 reglas:** cada regla debe tener ID, condición de entrada, estado observable, acción prevista, condición de parada, responsable humano, evidencia y caso negativo.
+3. **Comportamiento seguro:** la carga útil no puede alterar la autoridad del control de vuelo. Ninguna regla de contingencia ni actuación autónoma del paracaídas se considera aprobada por aparecer en la especificación.
+4. **Personas y pérdida de enlace:** el riesgo reportado de una persona bajo la aeronave cuando no existe enlace debe figurar en el catálogo, con responsable, evaluación cualificada, mitigación y criterio de parada. No se considera mitigado por añadir un aviso o sensor sin ensayo.
+5. **Paracaídas y altura:** la propia especificación informa que el paracaídas no protege por debajo de 25 m. Cualquier operación propuesta en esa zona permanece bloqueada hasta análisis de seguridad independiente y decisión operacional competente.
+6. **Simulación reproducible:** fijar SHA del código, versiones, configuración, semillas, escenarios y definición de categorías; comprobar que los resultados son reproducibles y que las cuatro categorías reportadas son mutuamente excluyentes y exhaustivas.
+7. **Revisión:** software, mecánica/seguridad y operación UAS requieren revisores competentes distintos del autor/proponente. Nadie puede autoaprobar.
+8. **Hardware y campo:** sustituir supuestos por medidas trazables de la aeronave y sensores elegidos; la aceptación de simulador no autoriza carga de firmware, prueba de vuelo ni actividad de campo.
+
+**Estado:** DOCUMENTED / INTAKE_PENDING / SIMULATION_ONLY. No IMPLEMENTED, TESTED ni VALIDATED por esta referencia. Ninguna capacidad, hito o gate cambia. No autoriza compra, fabricación, carga de firmware, vuelo, despliegue ni piloto.
